@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payroll_wage_history_admin,access_payroll_wage_history_admin,model_payroll_wage_history,base.group_system,1,1,1,0
+access_payroll_wage_history_manager,access_payroll_wage_history_manager,model_payroll_wage_history,hr.group_hr_manager,1,0,0,0
+access_payroll_wage_history_hr_user,access_payroll_wage_history_hr_user,model_payroll_wage_history,hr.group_hr_user,1,0,0,0
+access_payroll_wage_history_user,access_payroll_wage_history_user,model_payroll_wage_history,base.group_user,1,0,0,0
+
+access_wage_history_report_wizard,access_wage_history_report_wizard,model_wage_history_report_wizard,base.group_user,1,0,0,0

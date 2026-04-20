@@ -1,0 +1,21 @@
+<odoo>
+    <!-- Report for Wage History Summary XLSX -->
+    <record id="action_wage_history_xlsx" model="ir.actions.report">
+        <field name="name">Wage History XLSX</field>
+        <field name="model">payroll.wage.history</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">payroll_wage_history.report_wage_history_xlsx</field>
+        <field name="report_file">wage_history_summary</field>
+        <field name="binding_model_id" ref="payroll_wage_history.model_payroll_wage_history"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- QWeb PDF Report for Salary Adjustment -->
+    <record id="action_salary_adjustment_form_pdf" model="ir.actions.report">
+        <field name="name">Salary Adjustment Form (PDF)</field>
+        <field name="model">hr.contract</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">payroll_wage_history.report_salary_adjustment_form</field>
+        <field name="report_file">payroll_wage_history.report_salary_adjustment_form</field>
+    </record>
+</odoo>

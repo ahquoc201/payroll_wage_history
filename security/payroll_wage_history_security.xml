@@ -1,0 +1,36 @@
+<odoo>
+    <data noupdate="1">
+
+        <!-- Admin: luôn thấy tất cả record -->
+        <record id="rule_wage_history_admin" model="ir.rule">
+            <field name="name">Wage History: Admin full access</field>
+            <field name="model_id" ref="model_payroll_wage_history" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4, ref('base.group_system'))]" />
+        </record>
+
+        <!-- HR Manager: thấy tất cả record -->
+        <record id="rule_wage_history_hr_manager" model="ir.rule">
+            <field name="name">Wage History: HR Manager read all</field>
+            <field name="model_id" ref="model_payroll_wage_history" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]" />
+        </record>
+
+        <!-- HR User: chỉ thấy record của chính mình -->
+        <record id="rule_wage_history_hr_user" model="ir.rule">
+            <field name="name">Wage History: HR User own records</field>
+            <field name="model_id" ref="model_payroll_wage_history" />
+            <field name="domain_force">[('employee_id.user_id','=',user.id)]</field>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user'))]" />
+        </record>
+        <!-- Standard User: chỉ thấy record của chính mình -->
+        <record id="rule_wage_history_user" model="ir.rule">
+            <field name="name">Wage History: User own records</field>
+            <field name="model_id" ref="model_payroll_wage_history" />
+            <field name="domain_force">[('employee_id.user_id','=',user.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        </record>
+
+    </data>
+</odoo>

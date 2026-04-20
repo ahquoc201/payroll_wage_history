@@ -1,0 +1,82 @@
+<odoo>
+    <template id="report_salary_adjustment_form">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="latest" t-value="doc.env['payroll.wage.history'].search([('contract_id', '=', doc.id)], order='effective_date desc, id desc', limit=1)"/>
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Inter', sans-serif;">
+                        <div class="text-center mb-5 mt-3">
+                            <h2 style="color: #2c3e50; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Salary Adjustment Form</h2>
+                        </div>
+
+                        <div class="row mb-5" style="font-size: 16px;">
+                            <div class="col-6">
+                                <p class="mb-2"><strong>Employee:</strong> <span t-field="doc.employee_id.name"/></p>
+                                <p class="mb-2"><strong>Department:</strong> <span t-field="doc.department_id.name"/></p>
+                                <p class="mb-2"><strong>Job Title:</strong> <span t-field="doc.job_id.name"/></p>
+                            </div>
+                            <div class="col-6 text-right">
+                                <p class="mb-2"><strong>Contract Ref:</strong> <span t-field="doc.name"/></p>
+                                <p class="mb-2"><strong>Effective Date:</strong> <span t-field="latest.effective_date" t-options='{"widget": "date", "format": "MMM d, yyyy"}'/></p>
+                                <p class="mb-2"><strong>Revision No:</strong> <span t-field="latest.revision_no"/></p>
+                            </div>
+                        </div>
+
+                        <table class="table table-bordered mb-5" style="border: 1px solid #dee2e6;">
+                            <thead style="background-color: #f8f9fa;">
+                                <tr>
+                                    <th style="border-bottom-width: 2px;">Description</th>
+                                    <th class="text-right" style="border-bottom-width: 2px;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Previous Wage</td>
+                                    <td class="text-right">
+                                        <span t-field="latest.previous_wage" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Current Wage</strong></td>
+                                    <td class="text-right">
+                                        <strong><span t-field="latest.current_wage" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/></strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Wage Difference</td>
+                                    <td class="text-right">
+                                        <span t-field="latest.difference" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Raise Percentage</td>
+                                    <td class="text-right">
+                                        <t t-if="latest.previous_wage > 0">
+                                            <span t-field="latest.percentage"/> %
+                                        </t>
+                                        <t t-else="">
+                                            <span>-</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row" style="margin-top: 100px;">
+                            <div class="col-6 text-center">
+                                <div style="border-top: 1px solid #000; width: 60%; margin: 0 auto; padding-top: 10px;">
+                                    <strong>HR Manager</strong>
+                                </div>
+                            </div>
+                            <div class="col-6 text-center">
+                                <div style="border-top: 1px solid #000; width: 60%; margin: 0 auto; padding-top: 10px;">
+                                    <strong>Employee Signature</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

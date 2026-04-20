@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_wage_history_report_wizard_form" model="ir.ui.view">
+        <field name="name">wage.history.report.wizard.form</field>
+        <field name="model">wage.history.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Wage History Report">
+                <group>
+                    <field name="employee_id" />
+                    <field name="department_id" />
+                </group>
+                <footer>
+                    <button string="Print XLSX" type="object" name="action_print_report"
+                        class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wage_history_report_wizard" model="ir.actions.act_window">
+        <field name="name">Wage History Report</field>
+        <field name="res_model">wage.history.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,160 @@
+<!-- payroll_wage_history/views/payroll_wage_history_views.xml -->
+<odoo>
+    <data>
+        <!-- Action: open list of wage history -->
+        <record id="action_payroll_wage_history" model="ir.actions.act_window">
+            <field name="name">Wage History</field>
+            <field name="res_model">payroll.wage.history</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help">List of payroll wage history</field>
+        </record>
+
+        <!-- Action: employee-specific -->
+        <record id="action_payroll_wage_history_employee" model="ir.actions.act_window">
+            <field name="name">Wage History</field>
+            <field name="res_model">payroll.wage.history</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('employee_id','=',active_id)]</field>
+        </record>
+
+        <!-- Tree view -->
+        <record id="view_payroll_wage_history_tree" model="ir.ui.view">
+            <field name="name">payroll.wage.history.tree</field>
+            <field name="model">payroll.wage.history</field>
+            <field name="arch" type="xml">
+                <tree string="Wage History">
+                    <header>
+                        <button name="%(action_wage_history_report_wizard)d"
+                            type="action"
+                            string="Export XLSX"
+                            class="btn-primary" />
+                    </header>
+                    <field name="revision_no" />
+                    <field name="employee_id" />
+                    <field name="contract_id" />
+                    <field name="department_id" />
+                    <field name="job_id" />
+                    <field name="previous_wage" />
+                    <field name="current_wage" />
+                    <field name="difference" />
+                    <field name="percentage" />
+                    <field name="effective_date" />
+                    <field name="responsible_id" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view -->
+        <record id="view_payroll_wage_history_form" model="ir.ui.view">
+            <field name="name">payroll.wage.history.form</field>
+            <field name="model">payroll.wage.history</field>
+            <field name="arch" type="xml">
+                <form string="Wage History" create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <field name="revision_no" />
+                            <field name="employee_id" />
+                            <field name="contract_id" />
+                            <field name="department_id" />
+                            <field name="job_id" />
+                        </group>
+                        <group>
+                            <field name="previous_wage" />
+                            <field name="current_wage" />
+                            <field name="difference" />
+                            <field name="percentage" />
+                        </group>
+                        <group>
+                            <field name="effective_date" />
+                            <field name="responsible_id" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view -->
+        <record id="view_payroll_wage_history_search" model="ir.ui.view">
+            <field name="name">payroll.wage.history.search</field>
+            <field name="model">payroll.wage.history</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="revision_no" />
+                    <field name="employee_id" />
+                    <field name="contract_id" />
+                    <field name="job_id" />
+                    <field name="department_id" />
+                    <field name="responsible_id" />
+                    <field name="effective_date" />
+                    <filter string="My Responsibility" name="my_responsibility"
+                        domain="[('responsible_id','=',uid)]" />
+
+                    <filter name="highest_raise" string="Highest Raise in 12 months"
+                        domain="[('percentage','>',0)]" />
+
+                    <filter name="no_raise" string="No Raise in 12 months"
+                        domain="[('percentage','=',0)]" />
+                    <group expand="0" string="Group By">
+                        <filter name="group_employee" string="Employee"
+                            context="{'group_by':'employee_id'}" />
+                        <filter name="group_contract" string="Contract"
+                            context="{'group_by':'contract_id'}" />
+                        <filter name="group_job" string="Job Title"
+                            context="{'group_by':'job_id'}" />
+                        <filter name="group_department" string="Department"
+                            context="{'group_by':'department_id'}" />
+                        <filter name="group_responsible" string="Responsible"
+                            context="{'group_by':'responsible_id'}" />
+                        <filter name="group_effective_date" string="Effective Date"
+                            context="{'group_by':'effective_date'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_employee_form_inherit_wage_history" model="ir.ui.view">
+            <field name="name">hr.employee.form.wage.history.button</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form_smartbutton" />
+            <field name="arch" type="xml">
+
+                <!-- Chèn Wage History sau Contacts -->
+                <xpath expr="//button[@name='action_related_contacts']" position="after">
+
+                    <button name="%(action_payroll_wage_history_employee)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-history"
+                        attrs="{'readonly': [('wage_history_rec_count', '=', 0)]}"
+                    >
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="wage_history_rec_count" readonly="1" />
+                            </span>
+                            <span class="o_stat_text">Wage History</span>
+                        </div>
+                    </button>
+
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="action_print_wage_history_xlsx" model="ir.actions.server">
+            <field name="name">Print Wage History XLSX</field>
+            <field name="model_id" ref="model_payroll_wage_history" />
+            <field name="state">code</field>
+            <field name="code">
+                action=env.ref('payroll_wage_history.action_wage_history_xlsx').report_action(records)
+            </field>
+        </record>
+
+        <!-- Menu under Employees / Reporting -->
+        <menuitem id="menu_payroll_wage_history_root"
+            name="Wage History"
+            parent="hr.menu_hr_root"
+            action="action_payroll_wage_history"
+            sequence="30" />
+
+    </data>
+</odoo>
